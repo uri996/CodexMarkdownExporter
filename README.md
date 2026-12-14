@@ -6,7 +6,7 @@
 
 本项目基于 [faceair/codex-exporter](https://github.com/faceair/codex-exporter) 修改与扩展。
 
-当前版本：**v1.2.1**
+当前版本：**v1.2.2**
 
 ## 主要功能
 
@@ -22,20 +22,13 @@
 
 ### 2. 按项目批量导出
 
-自动识别本地 Codex 项目及其历史会话。
-
-选择一个项目后，程序会批量导出该项目下所有符合条件的会话，**每个 Session 单独生成一个 Markdown 文件**。
-
-不需要逐个选择会话，也不会将所有对话合并成一个巨型文件。
+自动识别本地 Codex 项目及其历史会话。选择一个项目后，程序会批量导出该项目下所有符合条件的会话，**每个 Session 单独生成一个 Markdown 文件**，无需逐个选择，也不会合并成一个文件。
 
 ### 3. 其他功能
 
 - 支持 `.jsonl` 与 `.jsonl.zst` 历史会话，包括 Codex 自动压缩的记录
 - 支持中文会话标题与中文文件名
 - 自定义默认保存目录
-- 批量导出时自动识别并跳过已导出的会话
-- 保护已有文件，避免意外覆盖
-- 支持 Windows 便携版，无需安装 Go
 
 ## Windows 便携版
 
@@ -43,9 +36,7 @@
 
 [**前往 GitHub Releases 下载最新 Windows 便携版**](https://github.com/uri996/CodexMarkdownExporter/releases/latest)
 
-在 Releases 页面的 Assets 中下载 Windows 64 位便携版 ZIP。
-
-完整解压后，双击 `Codex-Markdown-Exporter.exe` 即可运行，无需安装 Go、Python 或其他开发工具。
+在 Releases 页面的 Assets 中下载 Windows 64 位便携版 ZIP，完整解压后双击 `Codex-Markdown-Exporter.exe` 即可运行，无需安装 Go、Python 或其他开发工具。
 
 程序提供中文终端菜单：
 
@@ -54,18 +45,16 @@
 3. 设置默认保存目录
 4. 退出
 
-使用方向键选择，按 Enter 确认，Esc 退出。支持单独导出、按项目批量导出及自定义保存目录。
+使用方向键选择，按 Enter 确认，Esc 退出。
 
 ### 设置保存目录
 
-首次使用时，可以自行指定 Markdown 保存位置。
-
-支持两种方式：
+首次使用时，可以自行指定 Markdown 保存位置，支持两种方式：
 
 - **便携目录**：按 `F2` 选择 EXE 所在文件夹下的 `exports` 目录
 - **自定义目录**：输入其他磁盘或文件夹的完整路径
 
-确认后程序会保存设置，下次启动时继续使用。
+按 Enter 确认并按 `Y` 保存，下次启动时继续使用。
 
 已经保存的目录不会被程序擅自更改。修改保存位置也不会自动移动或删除以前导出的文件。
 
@@ -111,8 +100,7 @@ YYYYMMDD_会话标题.md
 
 批量导出会记录已成功导出的 Session，再次运行时默认跳过，避免重复生成大量文件。
 
-- 不自动覆盖已有 Markdown
-- 不会因为源会话新增内容就自动覆盖旧导出
+- 不自动覆盖已有 Markdown，即使源会话有新增内容
 - 同名会话会使用序号区分
 - 单个会话导出失败，不影响其他可处理的会话
 
@@ -120,43 +108,18 @@ YYYYMMDD_会话标题.md
 
 ## 命令行使用（可选）
 
-除了交互式菜单，也可以通过命令行使用。
+除了交互式菜单，也可以通过命令行使用：
 
-常用命令行参数：
+| 参数 | 说明 | 示例 |
+| --- | --- | --- |
+| `-single` | 打开单独导出会话列表 | `.\Codex-Markdown-Exporter.exe -single` |
+| `-batch` | 进入按项目批量导出模式 | `.\Codex-Markdown-Exporter.exe -batch` |
+| `-project` | 指定需要批量导出的项目目录 | `.\Codex-Markdown-Exporter.exe -batch -project "D:\Projects\Example"` |
+| `-set-output-dir` | 设置并保存默认导出目录 | `.\Codex-Markdown-Exporter.exe -set-output-dir "D:\Codex-Exports"` |
+| `-output-dir` | 临时指定本次导出的保存目录 | `.\Codex-Markdown-Exporter.exe -batch -output-dir "D:\Codex-Exports"` |
+| `-version` | 查看当前程序版本 | `.\Codex-Markdown-Exporter.exe -version` |
 
-- `-single`：打开单独导出会话列表。
-- `-batch`：进入按项目批量导出模式。
-- `-project`：指定需要批量导出的项目目录。
-- `-output-dir`：临时指定本次导出的保存目录。
-- `-set-output-dir`：设置并保存默认导出目录。
-- `-version`：查看当前程序版本。
-
-更多高级参数请使用 `-help` 查看。
-
-```
-# 单独导出
-.\Codex-Markdown-Exporter.exe -single
-
-# 按项目批量导出
-.\Codex-Markdown-Exporter.exe -batch
-
-# 指定项目批量导出
-.\Codex-Markdown-Exporter.exe -batch -project "D:\Projects\Example"
-
-# 修改默认保存目录
-.\Codex-Markdown-Exporter.exe -set-output-dir "D:\Codex-Exports"
-
-# 本次使用指定保存目录
-.\Codex-Markdown-Exporter.exe -batch -output-dir "D:\Codex-Exports"
-
-# 查看所有参数
-.\Codex-Markdown-Exporter.exe -help
-
-# 查看版本号
-.\Codex-Markdown-Exporter.exe -version
-```
-
-高级参数包括 `-all`、`-last`、`-session-id`、`-output`、`-force`、`-full` 和 `-sessions-dir`，具体使用方法参见 `-help`。
+高级参数包括 `-all`、`-last`、`-session-id`、`-output`、`-force`、`-full` 和 `-sessions-dir`，完整用法请通过 `.\Codex-Markdown-Exporter.exe -help` 查看。
 
 其中 `-last` 表示最近一个 Session，不是最近 N 轮对话。
 
@@ -175,13 +138,11 @@ go test -count=1 ./...
 go vet ./...
 ```
 
-Windows 下可使用现有构建脚本生成 EXE 与 ZIP：
+Windows 下可使用现有构建脚本生成 EXE 与 ZIP，构建产物保存在 `dist/` 目录：
 
 ```
 .\scripts\build-windows.ps1
 ```
-
-构建产物保存在 `dist/` 目录。
 
 ## 隐私与安全
 
@@ -205,8 +166,6 @@ Windows 下可使用现有构建脚本生成 EXE 与 ZIP：
 - 未来 Codex 存储格式发生变化时，可能需要更新兼容逻辑
 
 ## 来源与许可证
-
-本项目基于 [faceair/codex-exporter](https://github.com/faceair/codex-exporter) 修改与扩展，感谢原作者的开源贡献。
 
 本项目沿用 [MIT License](LICENSE)，保留原项目的版权声明。
 

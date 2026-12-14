@@ -1,4 +1,4 @@
-Codex Markdown Exporter v1.2.1
+Codex Markdown Exporter v1.2.2
 Windows 64 位便携版使用说明
 
 ========================================
@@ -20,7 +20,7 @@ Codex Markdown Exporter 是一个本地 Codex 对话导出工具。
 二、安装与启动
 ========================================
 
-1. 完整解压 Codex-Markdown-Exporter-v1.2.1-windows-amd64.zip 文件。
+1. 完整解压 Codex-Markdown-Exporter-v1.2.2-windows-amd64.zip 文件。
 2. 双击 Codex-Markdown-Exporter.exe。
 3. 在中文菜单中选择需要的功能。
 

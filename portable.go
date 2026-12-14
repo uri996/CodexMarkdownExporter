@@ -15,7 +15,7 @@ import (
 )
 
 // Override with -ldflags "-X main.version=..." when building a release.
-var version = "v1.2.1"
+var version = "v1.2.2"
 
 func sessionStorageDirectory() string {
 	if home := os.Getenv("CODEX_HOME"); home != "" {
